@@ -677,11 +677,11 @@ function hTar(){const cab='<div class="hc"><h2 id="ht">Pagos con tarjeta</h2><bu
  if(!Y.tj){abrir(cab+`<p class="nota" role="status">${Y.err&&!yendo?'No se pudo conectar. Revisá internet y probá de nuevo.':'Buscando tu clave…'}</p>${Y.err&&!yendo?'<button class="pri" data-a="tarR">Probar de nuevo</button>':''}`);return}
  abrir(cab+`<p class="nota" style="margin:0">Cuando pagás acercando el iPhone, el gasto se anota solo. Se arma una vez, en la app Atajos.</p>
  <div class="uti" role="status">${u?`<b>Anda: último pago recibido</b>${esc(u.nota)}, ${O(u.m,u.c)}, ${diaTxt(u.f).toLowerCase()}`:'<b>Todavía no llegó ningún pago</b>Va a aparecer acá después de tu primera compra.'}</div>
- <ol class="pt"><li>En Atajos, abrí <b>Automatización</b>, tocá <b>+</b> y elegí <b>Transacción</b>.<p>En algunas versiones se llama Wallet o Cartera.</p></li>
+ <ol class="pt"><li>En Atajos, abrí <b>Automatización</b>, tocá <b>+</b> y elegí <b>Wallet</b> o <b>Cartera</b>.<p>En versiones anteriores de iOS se llama Transacción.</p></li>
  <li>Marcá todas tus tarjetas, elegí <b>Ejecutar inmediatamente</b> y seguí.<p>Si no aparecen, primero agregalas a Wallet.</p></li>
  <li>Creá una automatización vacía y agregá la acción <b>Obtener contenido de URL</b>. Pegá esta dirección:<button class="cpy" data-a="cop" data-q="u">Copiar dirección</button></li>
  <li>Desplegá las opciones de la acción. En Método poné <b>POST</b> y en Cuerpo, <b>JSON</b>.</li>
- <li>Agregá tres campos de tipo Texto, con estos nombres en minúscula:<dl><div><dt>clave</dt><dd>Pegá la clave de abajo</dd></div><div><dt>comercio</dt><dd>Entrada de atajo, y elegí Comercio</dd></div><div><dt>monto</dt><dd>Entrada de atajo, y elegí Importe</dd></div></dl><button class="cpy" data-a="cop" data-q="k">Copiar clave</button><p>Esa clave sólo sirve para agregar gastos: no deja ver tus datos.</p></li>
+ <li>Agregá tres campos de tipo Texto, con estos nombres en minúscula:<dl><div><dt>clave</dt><dd>Pegá la clave de abajo</dd></div><div><dt>comercio</dt><dd>Entrada de atajo, y elegí Comercio o Comerciante</dd></div><div><dt>monto</dt><dd>Entrada de atajo, y elegí Monto o Importe</dd></div></dl><button class="cpy" data-a="cop" data-q="k">Copiar clave</button><p>Esa clave sólo sirve para agregar gastos: no deja ver tus datos.</p></li>
  <li>Guardá y hacé una compra chica para probar.</li></ol>
  <p class="nota">Lo que pagues con el plástico o por internet, anotalo a mano. Si un pago cae en otra categoría, corregila: la próxima vez ese comercio va a la que elegiste.</p>`)}
 async function abreTar(){hTar();if(Y.u&&!Y.tj){await sincro();if($('hoja').classList.contains('on')&&$('ht')?.textContent==='Pagos con tarjeta')hTar()}}
