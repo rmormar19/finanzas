@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Finanzas</title>
+<title>Ahorra+</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b111d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Finanzas">
+<meta name="apple-mobile-web-app-title" content="Ahorra+">
 <meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -246,7 +246,10 @@ body.solo #app,body.solo #hoja,body.solo #velo{display:none}#solo{position:absol
 #pre{position:fixed;inset:0;z-index:50;overflow:hidden;background:#090e20;color:#fff;touch-action:none;will-change:clip-path,opacity}
 #pre svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%}#pre .es{top:0;bottom:auto;height:60%}
 #pre .so{position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;margin:-19px 0 0 -19px;background:radial-gradient(circle,#fff6dc 35%,#ffdf96);box-shadow:0 0 34px 10px rgba(255,214,130,.4);opacity:0;will-change:transform}
-#pre b{position:absolute;left:0;right:0;top:43%;text-align:center;font-size:clamp(50px,15vw,76px);font-weight:700;letter-spacing:-.045em;line-height:1.1;white-space:nowrap}#pre b span{display:inline-block;opacity:0}
+#pre b{position:absolute;left:0;right:0;top:43%;text-align:center;font:700 clamp(52px,17.5vw,88px)/1.1 var(--num);letter-spacing:-.035em;white-space:nowrap;text-shadow:0 1px 14px rgba(12,34,88,.45)}#pre b span{display:inline-block;opacity:0;transform-origin:50% 84%;will-change:transform}
+/* el + es una pieza dibujada: apoya justo en el renglón, así puede rebotar sobre las letras */
+#pre .ms{position:relative;display:inline-block;width:.52em;height:.52em;margin-left:.07em;opacity:0;transform-origin:50% 100%;will-change:transform}#pre .ms i{position:absolute;inset:0}#pre .ms i:before,#pre .ms i:after{content:'';position:absolute;border-radius:.08em;background:#ffd76f}#pre .ms i:before{left:0;right:0;top:.18em;height:.16em}#pre .ms i:after{top:0;bottom:0;left:.18em;width:.16em}
+#pre .ch{position:absolute;left:0;top:0;width:.09em;height:.09em;border-radius:50%;background:#ffe9b0;opacity:0;letter-spacing:0}
 @media(prefers-reduced-motion:reduce){#pre{display:none}}
 /* título del número: se toca y se elige qué mostrar */
 .que .cam1{display:inline-flex;align-items:center;gap:5px;min-height:44px;margin:-11px 0;color:inherit;font:inherit}.que .cam1 svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
@@ -268,7 +271,7 @@ body.solo #app,body.solo #hoja,body.solo #velo{display:none}#solo{position:absol
 </style>
 </head>
 <body>
-<div id="pre" aria-hidden="true"><svg class="es" viewBox="0 0 393 230" preserveAspectRatio="xMidYMin slice" fill="#dfe8ff" fill-opacity=".75"></svg><i class="so"></i><b><span>F</span><span>i</span><span>n</span><span>a</span><span>n</span><span>z</span><span>a</span><span>s</span></b><svg viewBox="0 0 393 200" preserveAspectRatio="none"><path class="ro" d="M0 96L46 66L92 88L150 44L214 92L262 70L318 104L360 82L393 98V240H0z" fill="#0a1734" fill-opacity=".3" style="transform-origin:50% 100%"/><path class="ro" d="M0 122L60 100L128 126L196 92L256 124L312 106L393 130V240H0z" fill="#0a1734" fill-opacity=".45" style="transform-origin:50% 100%"/><path class="ro" d="M0 150C70 118 118 172 196 150S330 128 393 158V240H0z" fill="#142c59" fill-opacity="1" style="transform-origin:50% 100%"/></svg></div>
+<div id="pre" aria-hidden="true"><svg class="es" viewBox="0 0 393 230" preserveAspectRatio="xMidYMin slice" fill="#dfe8ff" fill-opacity=".75"></svg><i class="so"></i><b><span>A</span><span>h</span><span>o</span><span>r</span><span>r</span><span>a</span><i class="ms"><i></i></i></b><svg viewBox="0 0 393 200" preserveAspectRatio="none"><path class="ro" d="M0 96L46 66L92 88L150 44L214 92L262 70L318 104L360 82L393 98V240H0z" fill="#0a1734" fill-opacity=".3" style="transform-origin:50% 100%"/><path class="ro" d="M0 122L60 100L128 126L196 92L256 124L312 106L393 130V240H0z" fill="#0a1734" fill-opacity=".45" style="transform-origin:50% 100%"/><path class="ro" d="M0 150C70 118 118 172 196 150S330 128 393 158V240H0z" fill="#142c59" fill-opacity="1" style="transform-origin:50% 100%"/></svg></div>
 <script>{let r;try{r=sessionStorage.getItem("f-r");sessionStorage.removeItem("f-r")}catch(e){}if(r||/[?&]widget=/.test(location.search)||matchMedia("(prefers-reduced-motion:reduce)").matches)document.getElementById("pre").remove()}</script>
 <div id="app">
 <main id="hoy" class="v on"></main><main id="gastos" class="v"></main><main id="subs" class="v"></main><main id="plata" class="v"></main>
@@ -368,18 +371,28 @@ function ruedas(el,antes){const chico=el.querySelector('small'),de=[...antes],a=
 const CI=[[0,'070b18','0d1630','22335f'],[5,'090e20','18204a','4a3c6e'],[6.5,'171a40','4a3566','dd8a66'],[9,'0f2f63','1a5190','78b2d8'],[13,'0e3570','1a5698','86c4e6'],[17.5,'10305f','28548c','e0b47a'],[19.7,'1a1840','5a3468','ee8c56'],[21.3,'0a0f24','1a2046','4b3d70'],[24,'070b18','0d1630','22335f']];
 /* ---------- presentación al abrir: amanece, y el cielo se acomoda como fondo de Hoy ---------- */
 let enPre=false;
+/* el + cae del cielo, pica en la A, la o y la última a, y queda rebotando en su lugar. Todo sale del tiempo m: la misma gravedad en cada salto */
+function salto(b){const em=parseFloat(getComputedStyle(b).fontSize),le=[...b.querySelectorAll('span')],ms=b.querySelector('.ms'),gi=ms.firstChild,G=78*em,x0=ms.offsetLeft+ms.offsetWidth/2,cx=i=>le[i].offsetLeft+le[i].offsetWidth/2-x0,
+  P=[[330,cx(0)-em*.9,-(b.offsetTop+em*1.7),0],[640,cx(0),-em*.71,180,0],[890,cx(2),-em*.53,270,2],[1120,cx(5),-em*.53,360,5],[1390,0,0,450],[1580,0,0,450],[1700,0,0,450],[1770,0,0,450]],PISO=1390,
+  ch=[...Array(7)].map((_,i)=>{const c=document.createElement('i');c.className='ch';b.append(c);return[c,Math.PI*(1.08+.84*i/6),.55+.3*(i%2)]}),yb=ms.offsetTop+ms.offsetHeight;
+ return(m,sa)=>{let k=0;while(k<P.length-1&&m>=P[k+1][0])k++;const A=P[k],B=P[k+1],to=k&&k<6?[.34,.26,.26,.36,.2][k-1]*Math.exp(-(m-A[0])/60):0;let x=A[1],y=A[2],g=A[3],es=0;
+  if(B&&m>=A[0]){const T=(B[0]-A[0])/1000,u=(m-A[0])/1000/T,v=(B[2]-A[2])/T+G*T*(u-.5);x+=(B[1]-x)*u;y+=(B[2]-y)*u-G*T*T/2*u*(1-u);g+=(B[3]-g)*u;es=Math.min(.16,Math.abs(v)/em*.011)}
+  const f=1+es-to;ms.style.opacity=m<P[0][0]?0:(1-sa).toFixed(3);ms.style.transform=`translate(${x.toFixed(1)}px,${(y-sa*em*.9).toFixed(1)}px) scale(${(1/f).toFixed(3)},${f.toFixed(3)})`;gi.style.transform=`rotate(${g.toFixed(1)}deg)`;
+  le.forEach((s,i)=>{const q=sale(lim((m-120-i*32)/520,0,1)),p=P.find(z=>z[4]===i),d=p?m-p[0]:-1,o=m-PISO-30-(5-i)*34,hu=d>0?Math.exp(-d/95)*Math.cos(d/42):0,br=o>0&&o<230?Math.sin(Math.PI*o/230)*(.13-.012*(5-i)):0;
+   s.style.opacity=(q*(1-sa)).toFixed(3);s.style.transform=`translateY(${((1-q)*em*1.2+em*(hu*.07-br)-sa*em*.9).toFixed(1)}px) scale(${(1+hu*.09).toFixed(3)},${(1-hu*.17).toFixed(3)})`});
+  const w=lim((m-PISO)/460,0,1);ch.forEach(([c,a,r])=>{const d=sale(w)*r*em*1.25;c.style.opacity=w>0&&w<1?((1-w)*(1-sa)).toFixed(3):0;c.style.transform=`translate(${(x0+Math.cos(a)*d).toFixed(1)}px,${(yb+Math.sin(a)*d*.75+w*w*em*.3).toFixed(1)}px) scale(${(1-.6*w).toFixed(2)})`})}}
 function presenta(){const e=$('pre');if(!e)return pintar();if(quieto()||innerHeight<420){e.remove();return pintar()}
- enPre=true;const so=e.querySelector('.so'),es=e.querySelector('.es'),ro=[...e.querySelectorAll('.ro')],le=[...e.querySelectorAll('b span')],W=innerWidth,T=innerHeight;pintar();
+ enPre=true;const so=e.querySelector('.so'),es=e.querySelector('.es'),ro=[...e.querySelectorAll('.ro')],sal=salto(e.querySelector('b')),W=innerWidth,T=innerHeight;pintar();
  let t0=null,salta=0,listo=false,r=null,raf=0;const fin=()=>{if(listo)return;listo=true;cancelAnimationFrame(raf);e.remove();if(enPre)suelto()},suelto=()=>{enPre=false;intro=true;if(vista==='hoy'){if(H)vivo(H,null,0);else{pasa(13,((hora()-13)%24+24)%24,900,sale);intro=false}}else intro=false};
- const cu=t=>{if(listo)return;t0??=t;let m=t-t0+salta;const a=va(lim(m/1350,0,1)),b=va(lim((m-1640)/700,0,1)),c=tonos(4.9+8.1*a);
-  if(m>1640&&!r){const h=$('hoy').querySelector('.hero')?.getBoundingClientRect();if(!h||vista!=='hoy')return fin();r=h;e.style.pointerEvents='none';suelto()}
+ const cu=t=>{if(listo)return;t0??=t;let m=t-t0+salta;const a=va(lim(m/1350,0,1)),b=va(lim((m-1980)/700,0,1)),c=tonos(4.9+8.1*a);
+  if(m>1980&&!r){const h=$('hoy').querySelector('.hero')?.getBoundingClientRect();if(!h||vista!=='hoy')return fin();r=h;e.style.pointerEvents='none';suelto()}
   e.style.background=`linear-gradient(${c[1]},${c[2]} 58%,${c[3]} 92%)`;es.style.opacity=c.no;
   let x=W/2,y=T*.66-T*.4*a,k=2.6-.5*a;if(r){const s=$('hoy').querySelector('.sol')?.getBoundingClientRect();if(!s)return fin();x+=(s.left+s.width/2-x)*b;y+=(s.top+s.height/2-y)*b;k+=(1-k)*b;const R=innerWidth>=900?30:0;e.style.clipPath=`inset(${(r.top*b).toFixed(1)}px ${((W-r.right)*b).toFixed(1)}px ${((T-r.bottom)*b).toFixed(1)}px ${(r.left*b).toFixed(1)}px round ${R*b}px)`;e.style.opacity=(1-lim((b-.6)/.4,0,1)).toFixed(3)}
   so.style.opacity=lim(m/300,0,1);so.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${k.toFixed(3)})`;
   ro.forEach((p,i)=>p.style.transform=`translateY(${((1-sale(lim((m-i*90)/1300,0,1)))*(70+i*45)+b*(40+i*50)).toFixed(1)}px) scale(${(1.16-.16*a+.05*i*b).toFixed(3)})`);
-  le.forEach((s,i)=>{const q=sale(lim((m-660-i*36)/640,0,1));s.style.opacity=(q*(1-lim(b*2.4,0,1))).toFixed(3);s.style.transform=`translateY(${((1-q)*78-b*60).toFixed(1)}px)`});
-  if(m>=2340)return fin();raf=requestAnimationFrame(cu)};raf=requestAnimationFrame(cu);
- e.addEventListener('pointerdown',()=>{if(!r&&t0!==null){const m=performance.now()-t0+salta;if(m<1620)salta+=1641-m}});setTimeout(fin,5000)}
+  sal(m,lim(b*2.4,0,1));
+  if(m>=2680)return fin();raf=requestAnimationFrame(cu)};raf=requestAnimationFrame(cu);
+ e.addEventListener('pointerdown',()=>{if(!r&&t0!==null){const m=performance.now()-t0+salta;if(m<1960)salta+=1981-m}});setTimeout(fin,5000)}
 /* ---------- menú chico que sale del botón tocado ---------- */
 let popX=null;
 function menu(b,ops,cur,fn){popX?.();const r=b.getBoundingClientRect(),p=document.createElement('div');p.id='pop';p.setAttribute('role','menu');p.innerHTML=ops.map(([k,t])=>`<button role="menuitemradio" aria-checked="${k===cur}" data-k="${k}"><span>${k===cur?sv('M5 12.500l4.500 4.500L19 7.500'):''}</span>${t}</button>`).join('');document.body.append(p);
@@ -651,7 +664,7 @@ function hFicha(s){sA=s;const fs=fechas(s,4),x=fs[0],n=x&&Math.round((x-pd(hoy()
  an($('hoja').querySelector('.fic .ic'),[{transform:'scale(.7)',opacity:0},{transform:'none',opacity:1}],{duration:460,delay:90,easing:'cubic-bezier(.34,1.5,.5,1)'});an($('hoja').querySelector('.lin u'),[{transform:'scaleX(0)'},{transform:'none'}],{duration:700,delay:180})}
 /* evento que se repite, para el Calendario del iPhone, con aviso el día anterior a las 9 */
 async function aCal(s){const x=fechas(s,1)[0],z=d=>iso(d).replace(/-/g,''),t=v=>v.replace(/[\\;,]/g,'\\$&').replace(/\n/g,' '),f=new Date(x);f.setDate(f.getDate()+1);const dd=s.d>28?Array.from({length:s.d-27},(_,i)=>28+i).join(',')+';BYSETPOS=-1':s.d,
- tx=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-/'+'/Finanzas/'+'/ES','BEGIN:VEVENT','UID:'+s.id+'@finanzas','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;VALUE=DATE:'+z(x),'DTEND;VALUE=DATE:'+z(f),`RRULE:FREQ=MONTHLY;INTERVAL=${cada(s)};BYMONTHDAY=${dd}`,'SUMMARY:'+t(`Se renueva ${s.n}: ${O(s.m,s.c)}`),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t(`Mañana se renueva ${s.n}`),'TRIGGER:-PT15H','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');await comparte(new File([tx],`${s.n.replace(/[^\w-]+/g,'-')}.ics`,{type:'text/calendar'}))}
+ tx=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-/'+'/Ahorra+/'+'/ES','BEGIN:VEVENT','UID:'+s.id+'@finanzas','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;VALUE=DATE:'+z(x),'DTEND;VALUE=DATE:'+z(f),`RRULE:FREQ=MONTHLY;INTERVAL=${cada(s)};BYMONTHDAY=${dd}`,'SUMMARY:'+t(`Se renueva ${s.n}: ${O(s.m,s.c)}`),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t(`Mañana se renueva ${s.n}`),'TRIGGER:-PT15H','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');await comparte(new File([tx],`${s.n.replace(/[^\w-]+/g,'-')}.ics`,{type:'text/calendar'}))}
 async function comparte(f){if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)}
 function hCta(s){hForm(s?'Editar cuenta':'Nueva cuenta',[['n','Nombre'],[['m','Monto','num'],['c','Moneda','sel',MO]],['k','¿Es parte del fondo de emergencia?','sel',[['','No'],['fondo','Sí']]]],s||{c:'USD',k:''},o=>{if(!o.n)return aviso('Faltó el nombre: no se guardó');poner('cuentas',{...(s||{id:id()}),...o})},s&&['Borrar cuenta',()=>borrar('cuentas',s.id,`Borraste ${s.n}`)])}
 function hInv(s){hForm(s?'Editar inversión':'Nueva inversión',[['n','Nombre'],['tipo','Tipo','sel',[['Plazo fijo','Plazo fijo'],['Fondo o ETF','Fondo o ETF'],['Letras','Letras'],['Otro','Otro']]],[['m','Monto','num'],['c','Moneda','sel',MO]],[['f','Desde','date'],['tasa','Tasa anual %','num']],[['plazo','Plazo (meses)','num'],['act','Valor de hoy','num']]],s||{c:'USD',f:hoy(),tipo:'Plazo fijo'},o=>{if(!o.n||!o.m)return aviso('Faltó el nombre o el monto: no se guardó');poner('invs',{...(s||{id:id()}),...o,f:o.f||hoy()})},s&&['Borrar inversión',()=>borrar('invs',s.id,`Borraste ${s.n}`)])}
@@ -694,8 +707,8 @@ function filaCob(){const c=cobS();if(!c)return'';const p=c.ya/(c.ya+c.falta||1)*
 function hCob(){const c=cobS();if(!c)return;const li=(a,t)=>a.length?`<div class="sec"><h2>${t}</h2><span>${F(a.reduce((s,r)=>s+r.m,0))}</span></div><ul class="ls s">${a.map(r=>`<li><div class="f"><span><b>${esc(r.n)}</b>${r.f?`<i>${diaTxt(r.f)}</i>`:''}</span><span class="n">${O(r.m,'USD')}</span></div></li>`).join('')}</ul>`:'';
  abrir(`<div class="hc"><h2 id="ht">Cobros de ${NM[+mk().slice(5)-1]}</h2><button class="x" data-a="cerrar">Listo</button></div><p class="nota" style="margin:0">Se marcan en Mi panel o en Mi negocio. Cada pago se suma solo a tu fondo de emergencia en dólares.</p>${li(c.no,'Falta cobrar')}${li(c.si,'Cobrado')}`)}
 
-const exportar=()=>comparte(new File([JSON.stringify(D)],`finanzas-${hoy()}.json`,{type:'application/json'}));
-async function importar(f){let d=null;try{d=leer(JSON.parse(await f.text()))}catch(e){}cerrar();if(demo)ponDemo(false);if(d&&Y.u){Y.env={};Y.at=0}if(!d)return aviso('Ese archivo no es una copia de Finanzas');const a=D;D=d;guardar();aviso('Copia cargada',()=>{D=a;guardar()})}
+const exportar=()=>comparte(new File([JSON.stringify(D)],`ahorra-${hoy()}.json`,{type:'application/json'}));
+async function importar(f){let d=null;try{d=leer(JSON.parse(await f.text()))}catch(e){}cerrar();if(demo)ponDemo(false);if(d&&Y.u){Y.env={};Y.at=0}if(!d)return aviso('Ese archivo no es una copia de Ahorra+');const a=D;D=d;guardar();aviso('Copia cargada',()=>{D=a;guardar()})}
 /* ---------- sincronización con el panel: el puente es una planilla privada. La dirección y la clave las pone quien usa la app y quedan en el teléfono ---------- */
 const LY2='finanzas-sync',COLS=['gastos','subs','cuentas','invs'],N=x=>+x||0,T=(x,n=60)=>String(x??'').slice(0,n),FE=/^\d{4}-\d\d-\d\d$/,mn=c=>c==='UYU'?'UYU':'USD',
 SANO={gastos:x=>FE.test(x.f)?{cat:cat(x.cat)[0],f:x.f,m:N(x.m),c:mn(x.c),nota:T(x.nota)}:null,subs:x=>x.n?{n:T(x.n),m:N(x.m),c:mn(x.c),o:x.o==='part'?'part':'sueldo',d:x.d>=1&&x.d<=31?Math.round(x.d):null,...([3,6,12].includes(+x.cada)?{cada:+x.cada,me:/^\d{4}-\d\d$/.test(x.me)?x.me:'2026-01'}:{}),...(x.pau?{pau:1}:{}),...(HEX.test(x.k)?{k:x.k}:{}),...(SIM.includes(x.i)?{i:x.i}:{})}:null,cuentas:x=>x.n?{n:T(x.n),m:N(x.m),c:mn(x.c),k:T(x.k,20),...(typeof x.cb==='number'?{cb:x.cb}:{})}:null,invs:x=>x.n&&FE.test(x.f)?{n:T(x.n),tipo:T(x.tipo),m:N(x.m),c:mn(x.c),f:x.f,tasa:N(x.tasa),plazo:N(x.plazo),act:N(x.act)}:null},
