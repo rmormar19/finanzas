@@ -327,6 +327,9 @@ body.solo #app,body.solo #hoja,body.solo #velo{display:none}#solo{position:absol
 /* barras y torta */
 .pan .bar rect[rx="2.500"]{rx:4px}.met{--w:var(--grn)}.met .lin,.met .lin u{border-radius:8px}.v .met .lin u{background:var(--grn)}.v .met{background:radial-gradient(130% 120% at 100% 0,color-mix(in srgb,var(--grn) var(--wq),transparent),transparent 62%),linear-gradient(var(--pap),var(--pap2))}.pan .fon i{height:34px;border-radius:10px}
 .pr1 path[fill=none]{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--grn) 60%,transparent))}
+
+/* una tarjeta con más de una moneda: el total arriba y sus monedas corridas hacia adentro */
+.ls .tj b{font-weight:700}.ls .sb .f{padding-left:34px}.ls .sb b{font-weight:500}
 /* ---------- luz: superficies planas con un borde fino; el color y el brillo los ponen el ambiente y el sol, no el relieve ---------- */
 :root{--bor:rgba(255,255,255,.075);--som:0 0 0 1px var(--bor);--hun:none;--amb1:.2;--amb2:.13}
 :root[data-tema=claro]{--bor:rgba(40,62,110,.07);--som:0 0 0 1px var(--bor),0 6px 18px -12px rgba(44,58,96,.2);--amb1:.17;--amb2:.12}
@@ -802,13 +805,17 @@ let pu=null;const verP=e=>{const r=$('plata').querySelector('.pro').getBoundingC
 $('plata').addEventListener('pointerdown',e=>{if(e.target.closest('.pro')&&PR)pu={x:e.clientX,on:false}});
 $('plata').addEventListener('pointermove',e=>{if(!pu)return;if(!pu.on&&Math.abs(e.clientX-pu.x)>5){pu.on=true;try{$('plata').setPointerCapture(e.pointerId)}catch(x){}}if(pu.on)verP(e)});
 $('plata').addEventListener('pointerup',e=>{if(pu&&!pu.on)verP(e);pu=null});$('plata').addEventListener('pointercancel',()=>pu=null);
+/* dónde está la plata: las cuentas con el mismo nombre son una sola tarjeta, con su total y cada moneda debajo. Sin monto cargado no se inventa un cero */
+function donde(cs){const g=new Map();cs.forEach(x=>{const k=x.n.trim().toLowerCase();g.has(k)?g.get(k).push(x):g.set(k,[x])});
+ const mo=x=>x.c==='UYU'?'Pesos':'Dólares',fo=x=>x.k==='fondo',to=v=>v.every(fo),f=(x,b,i,cl='')=>`<li${cl}><button class="f" data-a="edC" data-i="${esc(x.id)}"><span><b>${b}</b>${i?`<i>${i}</i>`:''}</span><span class="n">${+x.m?O(x.m,x.c):'<i>Falta el saldo</i>'}</span></button></li>`;
+ return[...g.values()].map(v=>v.length<2?f(v[0],esc(v[0].n),mo(v[0])+(fo(v[0])&&!/fondo/i.test(v[0].n)?', fondo':'')):`<li class="tj"><div class="f"><span><b>${esc(v[0].n)}</b>${to(v)?'<i>Fondo de emergencia</i>':''}</span><span class="n">${F(suma(v))}</span></div></li>`+v.map(x=>f(x,mo(x),fo(x)&&!to(v)?'Fondo':'',' class="sb"')).join('')).join('')}
 function pPlata(){const cs=viv('cuentas'),iv=viv('invs'),tU=cs.filter(c=>c.c==='USD').reduce((s,c)=>s+ +c.m,0),tP=cs.filter(c=>c.c==='UYU').reduce((s,c)=>s+ +c.m,0),tot=tU+tP/cot(),inv=iv.reduce((s,i)=>s+usd(valInv(i),i.c),0),c=D.cfg,sF=sumS(vFij()),sU=sumS(vSub()),ss=sU+sF,k=mk(),pre=presuDe(k),ga=suma(delMes(k)),dd=Math.max(pre,ga),q=c.gym+c.cuotas-ss-dd,fon=suma(cs.filter(x=>x.k==='fondo')),gm=ss+normal(),
  ap=partesA().p,en=c.gym+c.cuotas,ca=(i,w,k)=>en>0?`<span class="ca" aria-hidden="true"><u style="left:${lim(i/en*100,0,100)}%;width:${lim(w/en*100,0,100-lim(i/en*100,0,100))}%;background:${k}"></u></span>`:'',
  fs=(a,b,at,z='')=>at?`<li><button class="f" ${at}><b>${a}</b><span class="n">${b}</span>${z}</button></li>`:`<li${q<0?'':' class="tot"'}><div class="f"><b>${a}</b><span class="n${q<0?' bad':''}">${b}</span>${z}</div></li>`;
  $('plata').innerHTML=`<div class="col"><div class="cab"><h1>Ahorro</h1>${mon()}</div><div class="pan aho"><p class="que">Tenés ahorrado</p>${gr(tot+inv)}${ap.length?`<div class="junto">${rosca(ap,'mR2')}${leyA(ap)}</div>`:''}</div>${fon&&gm?`<div class="pan"><p class="baj" style="margin:0">Tu fondo cubre <b>${(fon/gm).toLocaleString('es-UY',{maximumFractionDigits:1})} meses</b> de gastos</p><div class="fon" role="img" aria-label="Meta: seis meses de gastos">${[0,1,2,3,4,5].map(i=>`<i><u style="width:${lim(fon/gm-i,0,1)*100}%"></u></i>`).join('')}</div><p class="nota"><span>1 mes</span><span>${fon/gm>=6?'Meta de 6 meses cumplida':'Meta: 6 meses'}</span></p></div>`:''}
  ${pMeta(tot+inv,c.gym+c.cuotas-ss-normal())}
  ${proy(tot+inv,c.gym+c.cuotas-ss-normal())}
- </div><div class="col"><div class="sec"><h2>Dónde está</h2><button data-a="nuC">Agregar</button></div><ul class="ls s">${cs.map(x=>`<li><button class="f" data-a="edC" data-i="${esc(x.id)}"><span><b>${esc(x.n)}</b><i>${x.c==='UYU'?'Pesos':'Dólares'}</i></span><span class="n">${O(x.m,x.c)}</span></button></li>`).join('')||'<li class="vac">Agregá una cuenta o tu fondo de emergencia.</li>'}</ul>
+ </div><div class="col"><div class="sec"><h2>Dónde está</h2><button data-a="nuC">Agregar</button></div><ul class="ls s">${donde(cs)||'<li class="vac">Agregá una cuenta o tu fondo de emergencia.</li>'}</ul>
  ${pNeg()}
  <div class="sec"><h2>${cap(NM[+k.slice(5)-1])}</h2><span>lo que entra y sale</span></div><ul class="ls s">${fs('Entra del negocio',F(en),'data-a="aPre"',ca(0,en,'var(--acc)'))}${sF?fs('Gastos fijos',F(-sF),'data-ir="subs" data-fc="fijos"',ca(en-sF,sF,'var(--amb)')):''}${fs('Suscripciones',F(-sU),'data-ir="subs" data-fc="subs"',ca(en-ss,sU,'var(--amb)'))}${fs('Día a día',F(-dd),'data-ir="gastos"',ca(en-ss-dd,dd,'var(--amb)'))}${fs(q<0?'Falta':'Queda para ahorrar',F(Math.abs(q)),'',q>0?ca(0,q,'var(--grn)'):'')}</ul>
  <div class="sec"><h2>Inversiones</h2><button data-a="nuI">Agregar</button></div><ul class="ls s">${iv.map(i=>{const v=valInv(i);return`<li><button class="f" data-a="edI" data-i="${esc(i.id)}"><span><b>${esc(i.n)}</b><i>${esc(i.tipo||'')}${i.tasa?' al '+String(i.tasa).replace('.',',')+'%':''}</i></span><span class="n">${O(Math.round(v),i.c)}<i class="${v>=i.m?'ok':'bad'}">${v>=i.m?'+':'−'}${nf(v-i.m)}</i></span></button></li>`}).join('')||'<li class="vac">Cuando hagas un plazo fijo o compres un fondo, sumalo acá.</li>'}</ul></div>`}
@@ -1059,7 +1066,7 @@ setInterval(()=>{if(!document.hidden&&otroDia()){if(glo||$('hoja').classList.con
 document.addEventListener('visibilitychange',()=>{if(document.hidden){tF=Date.now();return}const lejos=tF>0&&Date.now()-tF>=AFUERA;tF=0;if(lejos)traba();if(buscaV(lejos))return;if(otroDia()){intro=true;if($('hoja').classList.contains('on'))sucio=true;else if(vista!=='hoy')pintar()}soloW();if(!(lejos&&vuelve())&&vista==='hoy'&&!$('hoja').classList.contains('on'))pintar();sincro()});
 {const s=soloW();traba();if(s)setInterval(soloW,60000);else{presenta();setTimeout(ofreceC,3400)}}sincro().then(()=>soloW());navigator.storage?.persist?.().catch(()=>{});
 /* ---------- versión, actualización y cambio de ícono ---------- */
-const VER='25';let nueva=false,forz=false,visD=Date.now(),reg=null;
+const VER='26';let nueva=false,forz=false,visD=Date.now(),reg=null;
 /* el aviso se ve en Ajustes, debajo de «Actualizar la app» */
 const dice=(x,ms)=>{veT=x;const e=$('ve');if(e)e.textContent=x||`Versión ${VER}`;clearTimeout(dice.t);if(ms)dice.t=setTimeout(()=>dice(''),ms)};
 /* f: la pidió la persona; pr: al recargar, mostrar la presentación. Si justo se está viendo, espera a que termine */
