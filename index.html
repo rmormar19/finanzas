@@ -791,8 +791,10 @@ function sol(e,l){let i=1;while(i<BRASA.length-1&&l>BRASA[i][0])i++;const A=BRAS
 const altoS=h=>h<13?Math.sin(Math.PI/2*Math.max(-.2,(h-6)/7)):h<19?1-(h-13)/6*.7:.3-(h-19)*.25,saleL=h=>h>=19.9?Math.min(1,(h-19.9)/1.7):h<4?1:h<6?(6-h)/2:0;
 function cieloA(h){const e=$('hoy').querySelector('.hero');if(!e)return;h=(h%24+24)%24;const t=tonos(h),W=e.offsetWidth,z=W/LW,sin=!H||e.classList.contains('sin'),so=e.querySelector('.sol'),lu=e.querySelector('.luna'),pon2=(n,x,y,o,g,k=1)=>{n.style.opacity=lim(o,0,1).toFixed(2);n.style.transform=`translate(${(W*x).toFixed(1)}px,${(-y).toFixed(1)}px) rotate(${g}deg) scale(${k.toFixed(3)})`};
  for(const j of[1,2,3])e.style.setProperty('--c'+j,t[j]);e.style.setProperty('--no',t.no);sol(e,sin?1:lim((20.4-h)/7.4,0,1));
- const x=sin?.8+.14*lim((h-6)/14,-.25,1.12):h<13?.5+.36*(h-6)/7:.86+.05*lim((h-13)/7,0,1.1),a=sin?(h<13?altoS(h):(20-h)/7):altoS(h);
- pon2(so,x,sin?26+a*78:(44+a*142)*z,sin?(a+.3)/.3:(a+.24)/.06,0,1.34-.34*(sin?1:lim((20.4-h)/7.4,0,1)));e.style.setProperty('--sx',(x*100).toFixed(1)+'%');e.style.setProperty('--ho',lim(1.15-Math.abs(h-19.2)/2.3,0,1).toFixed(2));
+ const x=sin?.8+.14*lim((h-6)/14,-.25,1.12):h<13?.5+.36*(h-6)/7:.86+.05*lim((h-13)/7,0,1.1)+lim((360-W)/W*.4,0,.05),a=sin?(h<13?altoS(h):(20-h)/7):altoS(h);
+ /* con toda la plata está arriba de todo, justo debajo de los botones; baja más despacio al principio y se esconde detrás de las sierras */
+ const pie=sin?26:44*z,b0=e.querySelector('.der'),cima=Math.max(pie+(sin?78:142*z),e.offsetHeight-b0.offsetTop-b0.offsetHeight-46);
+ pon2(so,x,a>0?pie+(cima-pie)*a*(1.45-.45*a):pie+a*(sin?78:142*z),sin?(a+.3)/.3:(a+.24)/.06,0,1.34-.34*(sin?1:lim((20.4-h)/7.4,0,1)));e.style.setProperty('--sx',(x*100).toFixed(1)+'%');e.style.setProperty('--ho',lim(1.15-Math.abs(h-19.2)/2.3,0,1).toFixed(2));
  /* la luna asoma detrás de la ladera, a la izquierda, y queda entre la línea y el número */
  const s=saleL(h),q=1-Math.pow(1-s,3),pi=sin?26:28*z+(LA-LY)*z*Math.max(.3,lim(alt(H.N,Math.min(H.fin,H.n*.15)),0,1));
  pon2(lu,sin?.86:.15,sin?20+q*70:pi-26+q*64,s*3,-14+q*8);e.style.setProperty('--sal',q.toFixed(3))}
@@ -1511,7 +1513,7 @@ setInterval(()=>{if(!document.hidden&&otroDia()){if(glo||$('hoja').classList.con
 document.addEventListener('visibilitychange',()=>{if(document.hidden){tF=Date.now();return}const lejos=tF>0&&Date.now()-tF>=AFUERA;tF=0;if(lejos)traba();if(buscaV(lejos))return;if(otroDia()){intro=true;if($('hoja').classList.contains('on'))sucio=true;else if(vista!=='hoy')pintar()}soloW();if(!(lejos&&vuelve())&&vista==='hoy'&&!$('hoja').classList.contains('on'))pintar();sincro()});
 {const s=soloW();traba();if(s)setInterval(soloW,60000);else{presenta();setTimeout(ofreceC,3400)}}sincro().then(()=>soloW());navigator.storage?.persist?.().catch(()=>{});
 /* ---------- versión, actualización y cambio de ícono ---------- */
-const VER='37';let nueva=false,forz=false,visD=Date.now(),reg=null;
+const VER='38';let nueva=false,forz=false,visD=Date.now(),reg=null;
 /* el aviso se ve en Ajustes, debajo de «Actualizar la app» */
 const dice=(x,ms)=>{veT=x;const e=$('ve');if(e)e.textContent=x||`Versión ${VER}`;clearTimeout(dice.t);if(ms)dice.t=setTimeout(()=>dice(''),ms)};
 /* f: la pidió la persona; pr: al recargar, mostrar la presentación. Si justo se está viendo, espera a que termine */
