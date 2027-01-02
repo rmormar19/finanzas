@@ -1630,7 +1630,7 @@ const diaN=f=>+f.slice(8)+' de '+NM[+f.slice(5,7)-1];
    d: hasta qué día. a: lo que se guardó, u: lo que se usó, v: lo que queda guardado */
 const aAho=d=>{const c=cobS(),a=c?c.ah.reduce((t,r)=>t+r.m,0):0;if(!a)return{a:0,u:0,v:0,n:0,pa:0};const k=mk(),h=d||hoy(),pa=x=>orV(x.o)==='part',e=pagoS(pagosM(k).filter(p=>p.f&&!p.g&&p.f<=h&&pa(p.s)))+suma(delMes(k).filter(g=>pa(g)&&(!d||g.f<=d))),u=Math.min(a,Math.max(0,e-(c.ya-a)));return{a,u,v:a-u,n:c.ah.length,pa:c.ah.filter(r=>r.pa).length}};
 /* ---------- entró plata: de quién es. El puente manda lo que falta decir en «rec»; cada toque queda en Y.rq hasta que llega a la planilla ---------- */
-const recS=()=>{const r=!demo&&Y.u&&Y.cob&&Y.cob.rec;if(!r||!Array.isArray(r.p))return[];const ya=new Set((Y.rq||[]).filter(x=>x[1]).map(x=>x[0]));return r.p.filter(x=>Array.isArray(x)&&x[0]&&N(x[3])>0&&!ya.has(x[0])).map(x=>({id:String(x[0]),f:FE.test(x[1])?x[1]:hoy(),tj:T(x[2],30),m:N(x[3]),c:mn(x[4]),u:N(x[5]),su:!!x[6],t:T(x[7],120)}))},
+const recS=()=>{const r=!demo&&Y.u&&Y.cob&&Y.cob.rec;if(!r||!Array.isArray(r.p))return[];const ya=new Set((Y.rq||[]).filter(x=>x[1]).map(x=>x[0]));return r.p.filter(x=>Array.isArray(x)&&x[0]&&N(x[3])>0&&!ya.has(x[0])).map(x=>({id:String(x[0]),f:FE.test(x[1])?x[1]:hoy(),tj:T(x[2],30),m:N(x[3]),c:mn(x[4]),u:N(x[5]),su:!!x[6],t:T(x[7],120),ca:!!x[8]}))},
 mesQ=k=>NM[+k.slice(5,7)-1],mayu=t=>t[0].toUpperCase()+t.slice(1);
 function avisoQ(){const l=recS();if(!l.length)return'';const x=l[0];return`<button class="fcm q" data-a="qui" data-i="${esc(x.id)}"><span><b>Entraron ${O(x.m,x.c)}</b><i>${l.length>1?`Y ${l.length-1} más. `:''}¿De quién es?</i></span><em>Elegir${sv(FL.d)}</em></button>`}
 /* a la persona se la busca por lo que paga: primero quien paga justo ese monto. Con «q» es lo que le falta a una cuota pagada en parte: no se ofrece si con esto se pasa */
@@ -1644,10 +1644,10 @@ function hQui(b){const l=recS(),x=l.find(r=>r.id===(b&&b.dataset?b.dataset.i:b))
  <div class="cie1 qui"><p class="que">Entraron a ${esc(x.tj)}</p><p class="mq">${O(x.m,x.c)}</p><p class="baj">${mayu(DS[new Date(x.f+'T12:00').getDay()])} ${diaN(x.f)}${x.c!=='USD'&&x.u?`, unos ${O(Math.round(x.u),'USD')}`:''}. ${x.su?'Ya está en tu saldo.':'Se suma cuando lo digas.'}</p>${x.t?`<p class="avq">${esc(x.t)}</p>`:''}</div>
  ${ve.length?`<div class="sec"><h2>De un cliente</h2>${ve.length<o.cl.length?'<button data-a="quiT">Ver todos</button>':''}</div><ul class="ls s qls">${ve.map(e=>fi(e.k,e.n,de(e),e.m)).join('')}</ul>`:''}
  ${o.gy.length?`<div class="sec"><h2>Del gimnasio</h2></div><ul class="ls s qls">${o.gy.map(e=>fi(e.k,e.n,e.ya?de(e):'',e.m)).join('')}</ul>`:''}
- <div class="sec"><h2>Otra cosa</h2></div><ul class="ls s qls">${fi('personal','Es personal','Se suma sólo a tu saldo')}${fi('contada','Ya estaba en mi saldo','No se suma otra vez')}</ul>`)}
+ <div class="sec"><h2>Otra cosa</h2></div><ul class="ls s qls">${x.ca?fi('cambio','Cambié dólares','Bajan de tu cuenta en dólares'):''}${fi('personal','Es personal','Se suma sólo a tu saldo')}${fi('contada','Ya estaba en mi saldo','No se suma otra vez')}</ul>`)}
 /* la respuesta viaja con la próxima sincronización; si no hay internet, espera */
 function diceQ(id,k){Y.rq=[...(Y.rq||[]).filter(r=>r[0]!==id),[id,k]];gY();pintar();sincro()}
-function quiE(b){const x=qA,k=b.dataset.k,n=b.querySelector('b').textContent;if(!x)return;cerrar();diceQ(x.id,k);const p=/^\d/.test(k);aviso(p?`${n}: ${O(x.m,x.c)}, ${mesQ(k)}`:k==='personal'?`${O(x.m,x.c)}, personal`:'No se suma otra vez',()=>diceQ(x.id,''))}
+function quiE(b){const x=qA,k=b.dataset.k,n=b.querySelector('b').textContent;if(!x)return;cerrar();diceQ(x.id,k);const p=/^\d/.test(k);aviso(p?`${n}: ${O(x.m,x.c)}, ${mesQ(k)}`:k==='cambio'?`${O(x.m,x.c)}, de tus dólares`:k==='personal'?`${O(x.m,x.c)}, personal`:'No se suma otra vez',()=>diceQ(x.id,''))}
 const AQ={qui:hQui,quiE,quiT:()=>{qT=true;hQui(qA.id)}};
 /* ---------- salió plata por transferencia: el aviso del banco la deja anotada y descontada («gastos/ts…»). Con «p» falta decir para qué fue ---------- */
 const salS=()=>demo?[]:viv('gastos').filter(g=>g.p).sort((a,b)=>a.id<b.id?1:-1),
@@ -1769,7 +1769,7 @@ setInterval(()=>{if(!document.hidden&&otroDia()){if(glo||$('hoja').classList.con
 document.addEventListener('visibilitychange',()=>{if(document.hidden){tF=Date.now();return}const lejos=tF>0&&Date.now()-tF>=AFUERA;tF=0;if(lejos)traba();if(buscaV(lejos))return;if(otroDia()){intro=true;if($('hoja').classList.contains('on'))sucio=true;else if(vista!=='hoy')pintar()}soloW();if(!(lejos&&vuelve())&&vista==='hoy'&&!$('hoja').classList.contains('on'))pintar();sincro()});
 {const s=soloW();traba();if(s)setInterval(soloW,60000);else{presenta();setTimeout(ofreceC,3400)}}sincro().then(()=>soloW());navigator.storage?.persist?.().catch(()=>{});
 /* ---------- versión, actualización y cambio de ícono ---------- */
-const VER='47';let nueva=false,forz=false,visD=Date.now(),reg=null;
+const VER='48';let nueva=false,forz=false,visD=Date.now(),reg=null;
 /* el aviso se ve en Ajustes, debajo de «Actualizar la app» */
 const dice=(x,ms)=>{veT=x;const e=$('ve');if(e)e.textContent=x||`Versión ${VER}`;clearTimeout(dice.t);if(ms)dice.t=setTimeout(()=>dice(''),ms)};
 /* f: la pidió la persona; pr: al recargar, mostrar la presentación. Si justo se está viendo, espera a que termine */
